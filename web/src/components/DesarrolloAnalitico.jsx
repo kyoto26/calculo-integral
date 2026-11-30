@@ -26,11 +26,18 @@ const PASOS = [
   },
   {
     titulo: 'Solicitudes acumuladas',
-    tex: String.raw`S(t) = \int_0^t R(\tau)\,d\tau = 100\,t + 2000 - 100\,(t + 20)\,e^{-t/20}`,
+    tex: String.raw`\begin{aligned}
+      S(t) &= \int_0^t R(\tau)\,d\tau \\
+        &= 100\,t + 2000 - 100\,(t + 20)\,e^{-t/20}
+    \end{aligned}`,
   },
   {
     titulo: 'Integral exacta en [0, 60]',
-    tex: String.raw`S(60) = 6000 + 2000 - 8000\,e^{-3} = 8000\left(1 - e^{-3}\right) \approx 7601.70\ \text{solicitudes}`,
+    tex: String.raw`\begin{aligned}
+      S(60) &= 6000 + 2000 - 8000\,e^{-3} \\
+        &= 8000\left(1 - e^{-3}\right) \\
+        &\approx 7601.70\ \text{solicitudes}
+    \end{aligned}`,
   },
   {
     titulo: 'Sumas de Riemann',
@@ -57,7 +64,7 @@ export default function DesarrolloAnalitico() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
-      <ol className="flex flex-col gap-4">
+      <ol className="flex min-w-0 flex-col gap-4">
         {PASOS.map((p, i) => (
           <li key={p.titulo} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
             <h3 className="text-sm font-semibold text-slate-300">
